@@ -1,7 +1,7 @@
 [project]
-name = "APICrawler"
+name = "MockAPI"
 version = "0.1.0"
-description = "Add your description here"
+description = "Mock API"
 readme = "README.md"
 authors = [
     { name = "ZhangJieran", email = "3456377465@qq.com" }
@@ -21,3 +21,9 @@ package = false
 [[tool.uv.index]]
 url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 default = true
+
+
+[ project.scripts ]  
+SayHello = " tool.func : Hi "
+
+

@@ -36,7 +36,14 @@ def main():
         # 等待后端发来请求，没有就阻塞等待
         RequestJson = RequestQue.get()
         # APIResponse处理结果返回给后端
-        Response = Deepseek.GetAPIResponse(RequestJson,5)
+        try:
+            Response = Deepseek.GetAPIResponse(RequestJson,5)
+        except:
+            UsrInput:str = input("Tried Too Many Times Without Getting One Expected Answer\nDo you want to retry?(y/n):")
+            if UsrInput == 'y' or UsrInput == 'Y':
+                Response = Deepseek.GetAPIResponse(RequestJson,5)
+            else:
+                raise 
         ResponseQue.put(Response)
 
 
