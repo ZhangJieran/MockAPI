@@ -8,7 +8,7 @@ import logging
 
 # 设置日志打印
 logging.basicConfig(
-    level=logging.WARNING
+    level=logging.INFO
 )
 
 #爬虫与FastAPI后端的通信通道

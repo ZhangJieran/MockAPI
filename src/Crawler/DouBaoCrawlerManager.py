@@ -26,10 +26,12 @@ class DouBaoCrawlerManager(CrawlerManager):
 
     def __HumanCheck(self)->bool:
         # 豆包会弹人机验证，用这个函数判断是否弹出人机验证页面
-        human_check_frame = self.page.locator("div.vc-captcha-verify-pc-button").all()
+
+        human_check_frame = self.page.frame_locator("iframe").locator("div.vc-captcha-verify-pc-button").all()
         if human_check_frame == [] :
             return False
         else :
+            logging.info("Find Human Check")
             return True
         
     def _Send(self,Request)->int:
@@ -52,7 +54,7 @@ class DouBaoCrawlerManager(CrawlerManager):
             loc.fill(Prompt)
             time.sleep(1)                    
             loc.press("Enter")
-            self.page.wait_for_event("requestfinished", predicate=__predictate)
+            self.page.wait_for_event("requestfinished", predicate=__predictate,timeout=0)
             logging.info(f"{self.ManagerName}CrawlerManager : Have Sent to Model")
             return len(Prompt)                    
         except Exception as e:
@@ -69,7 +71,6 @@ class DouBaoCrawlerManager(CrawlerManager):
             # 因此本函数仅校验是否返回代码块，当且仅当代码块数量为1 return True
             TagResponse = self.page.locator("div.flex.max-w-full.flex-grow.flex-col").last
             TagJsonBlock = TagResponse.locator("code.language-json")
-            print(TagJsonBlock.count())
             if TagJsonBlock.count() == 1 :
                 return True
             else : 

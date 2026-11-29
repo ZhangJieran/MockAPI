@@ -167,7 +167,7 @@ class CrawlerManager():
         Token:int = 0
         APIResponse:str|None = None
         while TryTime:
-            CountTime(self.IntervalTime)
+            time.sleep(self.IntervalTime)
             TryTime = TryTime - 1
             APIResponse = None
             # 如果达到阈值先处理阈值

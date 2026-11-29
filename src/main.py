@@ -10,6 +10,43 @@ def BackendServiceFunc():
     uvicorn.run(LocalService, host="127.0.0.1", port=1000)
 
 
+
+def DS():
+    # 实例化 DeepseekCrawlerManager
+    DeepseekBuilder = DeepseekCrawlerBuilder()
+    DeepseekBuilder.SetPage()
+    DeepseekBuilder.SetBaseUrl("https://chat.deepseek.com")
+    DeepseekBuilder.SetMaxSessionChat(5)
+    DeepseekBuilder.SetMaxSessionToken(900000)
+    DeepseekBuilder.SetMaxContinuousChat(10)
+    DeepseekBuilder.SetIntervalTime(1)
+    DeepseekBuilder.SetRestTime(10)
+    DeepseekBluePrint = DeepseekBuilder.Build()
+    Deepseek = DeepseekCrawlerManager(DeepseekBluePrint)
+    return Deepseek
+
+
+
+
+
+
+def DouBao():
+    DouBaoBuilder = DouBaoCrawlerBuilder()
+    DouBaoBuilder.SetPage()
+    DouBaoBuilder.SetBaseUrl("https://www.doubao.com/chat")
+    DouBaoBuilder.SetMaxSessionChat(5)
+    DouBaoBuilder.SetMaxSessionToken(900000)
+    DouBaoBuilder.SetMaxContinuousChat(10)
+    DouBaoBuilder.SetIntervalTime(5)
+    DouBaoBuilder.SetRestTime(10)
+    DouBaoBluePrint = DouBaoBuilder.Build()
+    DouBao = DouBaoCrawlerManager(DouBaoBluePrint)
+    return DouBao
+    
+
+
+
+
 def main():
     # 这里需要给后端单开一个线程
     # 原本计划是后端里直接调用APIResponse
@@ -18,62 +55,28 @@ def main():
     StartBackendService = threading.Thread( target=BackendServiceFunc,daemon=True ) 
     StartBackendService.start()
 
-    def DS():
-        # 实例化 DeepseekCrawlerManager
-        DeepseekBuilder = DeepseekCrawlerBuilder()
-        DeepseekBuilder.SetPage()
-        DeepseekBuilder.SetBaseUrl("https://chat.deepseek.com")
-        DeepseekBuilder.SetMaxSessionChat(5)
-        DeepseekBuilder.SetMaxSessionToken(900000)
-        DeepseekBuilder.SetMaxContinuousChat(10)
-        DeepseekBuilder.SetIntervalTime(1)
-        DeepseekBuilder.SetRestTime(10)
-        DeepseekBluePrint = DeepseekBuilder.Build()
-        Deepseek = DeepseekCrawlerManager(DeepseekBluePrint)
-        return Deepseek
-    
-        # 这一步暂时这样，后面并入GetAPIResponse逻辑
-
-
-
-
-    def DouBao():
-        DouBaoBuilder = DouBaoCrawlerBuilder()
-        DouBaoBuilder.SetPage()
-        DouBaoBuilder.SetBaseUrl("https://www.doubao.com/chat")
-        DouBaoBuilder.SetMaxSessionChat(5)
-        DouBaoBuilder.SetMaxSessionToken(900000)
-        DouBaoBuilder.SetMaxContinuousChat(10)
-        DouBaoBuilder.SetIntervalTime(5)
-        DouBaoBuilder.SetRestTime(10)
-        DouBaoBluePrint = DouBaoBuilder.Build()
-        DouBao = DouBaoCrawlerManager(DouBaoBluePrint)
-        return DouBao
-        
 
 
     model = DouBao()
-
     model.page.goto(model.BaseUrl)
+
     
     while True:
         # 等待后端发来请求，没有就阻塞等待
         RequestJson = RequestQue.get()
         # APIResponse处理结果返回给后端
-        mark = 0
-        try:
-            Response = model.GetAPIResponse(RequestJson,3)
-        except:
-            print("多次错误，是否继续？")
-            mark=1
-        if mark==1 :
-            ui = input()
-            if not ui == 'y':
-                break
-            else :
-                continue
-
         
+        Response:str = ""
+        while True:
+            try:
+                Response = model.GetAPIResponse(RequestJson,5)
+            except Exception as e:
+                usrInput:str = input("failed too much,Do you want to continue to try?[y/n]")
+                if usrInput == 'y' or usrInput == 'Y':
+                    continue
+                else:
+                    raise e
+            break
         ResponseQue.put(Response)
 
 

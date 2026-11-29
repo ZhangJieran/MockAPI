@@ -37,6 +37,7 @@ def CheckJson(MockAPIResp:str)->bool:
         return False
     except Exception:
             logging.warning("CrawlerManager : The output of model is not valid OpenAI response")
+            logging.warning(MockAPIResp)
             return False
     logging.info("CrawlerManager : Pass Reply Check")
     return True
