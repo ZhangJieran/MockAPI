@@ -11,9 +11,9 @@ class CrawlerConfig():
     # playwright对象
     page:Page|None = None
     # 这些是page的相关信息，本来不打算加的，但加了也没错万一以后用得上
-    __playwright = None
-    __browser    = None
-    __context    = None 
+    _playwright = None
+    _browser    = None
+    _context    = None 
     # page.goto()的网址
     BaseUrl:str = ""
     # 记录一个会话窗口的对话次数,发送的总token数，超过阈值切换会话
@@ -49,9 +49,9 @@ class CrawlerBuilder():
         browser = playwright.chromium.launch(**browerArgs)
         context = browser.new_context(**contextArgs)
         self.config.page         = context.new_page()
-        self.config.__playwright = playwright
-        self.config.__browser    = browser
-        self.config.__context    = context
+        self.config._playwright = playwright
+        self.config._browser    = browser
+        self.config._context    = context
         return self
     def SetBaseUrl(self,Url:str)->"CrawlerBuilder":
         self.config.BaseUrl = Url
@@ -89,9 +89,9 @@ class CrawlerManager():
     
     # 类级注解：让静态分析器认识 self.page 等属性（不产生运行时属性）
     page         : Page | None
-    __playwright : object | None
-    __browser    : object | None
-    __context    : object | None
+    _playwright : object | None
+    _browser    : object | None
+    _context    : object | None
     BaseUrl      : str
     CurSessionChat    : int
     CurSessionToken   : int

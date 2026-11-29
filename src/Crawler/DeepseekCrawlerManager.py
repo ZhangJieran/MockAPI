@@ -38,7 +38,6 @@ class DeepseekCrawlerManager(CrawlerManager):
             return False
 
     def _Send(self,Request)->int:
-        time.sleep(3)
         # 用于给模型发送消息，Prompt会直接原样写入输入框并按'Enter'键发给模型
         # 因此Prompt应为加工后的请求，请确保其被 MakePrompt 加工过
         Prompt:str = MakePrompt(Request)

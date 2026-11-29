@@ -31,12 +31,12 @@ def main():
     Deepseek = DeepseekCrawlerManager(DeepseekBluePrint)
     # 这一步暂时这样，后面并入GetAPIResponse逻辑
     Deepseek.page.goto(Deepseek.BaseUrl)
-    
+
     while True:
         # 等待后端发来请求，没有就阻塞等待
         RequestJson = RequestQue.get()
         # APIResponse处理结果返回给后端
-        Response = Deepseek.GetAPIResponse(RequestJson,5)
+        Response = Deepseek.GetAPIResponse(RequestJson,10)
         ResponseQue.put(Response)
 
 
