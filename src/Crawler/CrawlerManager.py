@@ -2,7 +2,7 @@ import time
 from dataclasses import dataclass
 from playwright.sync_api import sync_playwright, Page 
 from ..Public import logging
-
+from .utils import CheckJson,CountTime
 
 # 建造者模式，构造 CrawlerManager 管理不同模型Web端的爬虫抓取
 
@@ -82,7 +82,7 @@ class CrawlerManager():
     # 对于不同的模型的CrawlerManager，请继承这个基类
     # 唯一对外暴露接口GetAPIResponse():
     # 数据是否>=阈值_IsOver() -- yes -->相关逻辑_DealOver()(请保证执行完该逻辑后page位于一个会话里)
-    #           -- no -->给模型发消息_Send()->抓取模型回复_GetResponse()->校验回复_CheckResponse()->更新数据_Update()                        
+    #           -- no -->给模型发消息_Send()->抓取模型回复_GetResponse()->校验回复：utils里的CheckJson()函数->更新数据_Update()                        
     # 必须实现以上提及的方法，GetAPIResponse()已经把以上方法组合流程框架搭好
     # 以上所有方法，除了GetAPIResponse()，均实现错误处理逻辑，保证不会报错
     # 本类唯一对外暴露接口 GetAPIResponse() 只需调用一下，启动爬虫全链路，并返回伪造的，字符串json形式的API 响应
@@ -167,7 +167,7 @@ class CrawlerManager():
         Token:int = 0
         APIResponse:str|None = None
         while TryTime:
-            time.sleep(self.IntervalTime)
+            CountTime(self.IntervalTime)
             TryTime = TryTime - 1
             APIResponse = None
             # 如果达到阈值先处理阈值
@@ -197,7 +197,7 @@ class CrawlerManager():
                 continue
             Token += len(APIResponse)
             # 如果模型返回不符合预期，continue
-            if not self._CheckResponse(APIResponse):
+            if not CheckJson(APIResponse):
                 logging.warning(f"{self.ManagerName}CrawlerManager : Unexpected Model Response")
                 self._Update(Token)
                 Token = 0 
