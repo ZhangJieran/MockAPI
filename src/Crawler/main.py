@@ -1,14 +1,9 @@
 import uvicorn
 import threading
 from .Public import RequestQue,ResponseQue
-<<<<<<< HEAD:src/Crawler/main.py
 from ..BackendService.BackendService import LocalService
-from ..Crawler.CrawlerManager.DeepseekCrawlerManager import *
-=======
-from .BackendService.BackendService import LocalService
-from .Crawler.DeepseekCrawlerManager import *
-from .Crawler.DouBaoCrawlerManager import *
->>>>>>> 4665441f70db51d05c46699796c71090f7b1c99c:src/main.py
+from .CrawlerManager.DeepseekCrawlerManager import *
+from .CrawlerManager.DouBaoCrawlerManager import *
 
 def BackendServiceFunc():
     #启动后端服务
@@ -70,16 +65,6 @@ def main():
         # 等待后端发来请求，没有就阻塞等待
         RequestJson = RequestQue.get()
         # APIResponse处理结果返回给后端
-<<<<<<< HEAD:src/Crawler/main.py
-        try:
-            Response = Deepseek.GetAPIResponse(RequestJson,5)
-        except:
-            UsrInput:str = input("Tried Too Many Times Without Getting One Expected Answer\nDo you want to retry?(y/n):")
-            if UsrInput == 'y' or UsrInput == 'Y':
-                Response = Deepseek.GetAPIResponse(RequestJson,5)
-            else:
-                raise 
-=======
         
         Response:str = ""
         while True:
@@ -92,7 +77,6 @@ def main():
                 else:
                     raise e
             break
->>>>>>> 4665441f70db51d05c46699796c71090f7b1c99c:src/main.py
         ResponseQue.put(Response)
 
 

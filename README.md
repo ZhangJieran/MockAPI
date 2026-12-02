@@ -31,12 +31,17 @@ uv sync
 |高级选项->上游格式|Open Chat Completions(需开启路由)
 |高级选项->完整URL|开启
 
-<img src="./src/docs/static/cc_switch.png">
+<img src="./static/cc_switch.png">
 
 
 <br>
 
-**step4 : 运行`python -m src.main` 启动程序** 
+
+**step4 激活环境后运行：**
+```
+mockapi start
+```
+
 
 <br><br><br>
 
@@ -74,8 +79,15 @@ CC Switch --- Anthropic格式API响应 --> ClaudeCode
 ## 更新日志
 
 ---
+### 2026/11/29 增加 cli 功能,增加前端部分(未完成)
 
-### 2026/11/29 增加反代豆包功能
+cli使用 python 的 click库 编写<br>
+前端使用 React+Typescript , Tailwind CSS+shadcn<br>
+目录结构有所调整<br>
+
+---
+
+### 2026/11/29 增加爬取豆包功能
 /src/Crawler/DouBaoCrawlerManager.py
 
 ---
