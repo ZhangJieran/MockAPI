@@ -38,7 +38,6 @@ class DeepseekCrawlerManager(CrawlerManager):
             return False
 
     def _Send(self,Request)->int:
-        time.sleep(3)
         # 用于给模型发送消息，Prompt会直接原样写入输入框并按'Enter'键发给模型
         # 因此Prompt应为加工后的请求，请确保其被 MakePrompt 加工过
         Prompt:str = MakePrompt(Request)
@@ -115,23 +114,3 @@ class DeepseekCrawlerManager(CrawlerManager):
             # 拼接出Json代码
             JsonCode += OneLineCode
         return JsonCode
-
-    def _CheckResponse(self,APIResponse:str)->bool:
-        # 如果APIResponse合法——非None,通过openai格式校验 return None
-        # 否则 return 字符串,该字符串将拼接进Prompt，用来修正模型输出
-            # 1.Json是否合法？不合法无法转成PyJson
-            # 2.用openai官方的pydantic模型校验该Json
-            # 不合法二者都会抛错，进入except
-        try:
-            # TODO:为提高成功率，可以加一个先清理json的逻辑
-            # 可以让模型输出，再人为拼接成openai格式，而不是一次性让模型输出全部
-            PyJson = json.loads(APIResponse)
-            ChatCompletion.model_validate(PyJson)
-        except json.JSONDecodeError:
-            logging.warning(f"{self.ManagerName}CrawlerManager: The output of model is not valid Json")
-            return False
-        except Exception:
-                logging.warning(f"{self.ManagerName}CrawlerManager : The output of model is not valid OpenAI response")
-                return False
-        logging.info(f"{self.ManagerName}CrawlerManager : Pass Reply Check")
-        return True
