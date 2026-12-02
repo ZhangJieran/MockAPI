@@ -1,8 +1,8 @@
 import uvicorn
 import threading
 from .Public import RequestQue,ResponseQue
-from .BackendService.BackendService import LocalService
-from .Crawler.DeepseekCrawlerManager import *
+from ..BackendService.BackendService import LocalService
+from ..Crawler.CrawlerManager.DeepseekCrawlerManager import *
 
 def BackendServiceFunc():
     #启动后端服务
